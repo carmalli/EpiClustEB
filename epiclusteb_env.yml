@@ -1,0 +1,28 @@
+name: epiclusteb_env
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+ 
+  # --- map_calling / coverage ---
+  - snippy            # incluye snippy-core
+  - samtools
+  - bedtools
+  - qualimap
+  - openjdk=11        # requerido por Qualimap
+ 
+  # --- snp_alignment ---
+  - gubbins
+  - snp-sites         # opcional: solo si Snpsites.py lo sigue usando
+ 
+  # --- distance ---
+  - snp-dists
+ 
+  # --- Python para los modulos (Snippy, Coverage, SnpCoreAln, Snpdists, Clusters) ---
+  - pandas
+  - numpy
+  - scipy
+  - biopython

@@ -1,0 +1,9 @@
+snippy=PATH/TO/snippy
+qualimap=PATH/TO/qualimap
+bedtools=PATH/TO/bedtools
+snippy-core=PATH/TO/snippy-core
+samtools=PATH/TO/samtools
+gubbins=PATH/TO/run_gubbins.py
+snpdists=PATH/TO/snp-dists
+clusters=PATH/TO/GetClustersUpdated.py
+python3=PATH/TO/python3

@@ -1,0 +1,7 @@
+PipeModules/PipePaths/programs_path
+PipeModules/PipePaths/programs_path.bak
+*.swp
+*~
+__pycache__/
+*.py[cod]
+.DS_Store
