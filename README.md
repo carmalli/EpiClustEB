@@ -276,7 +276,12 @@ epiclusteb clusters \
 | `--dist_tab` | Distance table produced by `distance` (the distance matrix is not accepted). |
 | `--threshold` | Maximum SNP distance to put two samples in the same cluster (default 25). |
 | `--linkage` | `single` (a sample joins a cluster if it is within the threshold of any member, which allows chaining) or `complete` (all pairs must be within the threshold). Default: `single`. |
-| `--old_list` | Table from a previous analysis, to keep the same cluster numbering when new samples are added. |
+| `--old_list` | Table from a previous analysis, to keep the same cluster numbering when new samples are added. The table <prefix>.cluster_samples_list.tsv can be used |
+
+Input for --old_list:
+| Cluster |	samples_in_cluster	| min_dist |	max_dist
+| Cluster_1	| HGE2_08,HGE2_16,HGE2_25,HGE2_27,HGE2_43,HGE2_45,HGE4_8,HGE5_16,HGE5_47,HGE5_62,HGE5_65,HGE6_24,HGE7_54,HGUA5_47,HGUA7_07,HGUA7_13,HGUA7_32	1	45
+
 
 Two files are written:
 
