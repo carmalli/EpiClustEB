@@ -1,6 +1,6 @@
-##!/usr/bin/env python3
+#!/usr/bin/env python3
 # Extract transmission clusters from the molten table produced by snp-dists (-m)
-# Usage: GetClustersUpdate.py <dist_tab.tsv> <threshold> <single|complete> [old_clusters_list.tsv]
+# Usage: getClustersUpdate.py <dist_tab.tsv> <threshold> <single|complete> [old_clusters_list.tsv]
 #
 # The optional 4th argument is the *.cluster_samples_list.tsv file from a previous run.
 # When provided, cluster names for previously assigned samples are preserved, and the
@@ -14,10 +14,10 @@ and combines old cluster names:
 
 Result
 Situation                                      Name
-Cluster_1 and Cluster_2 merge                  Cluster_1_2
-Later, Cluster_3 merges into CL_ST<ST>_1_2     Cluster_1_2_3
-Cluster_1 stays the same, with new samples     Cluster_1
-Cluster with only new samples                  Cluster_{max+1}
+Cluster_1 and Cluster_2 merge                  CL_ST<ST>_1_2
+Later, Cluster_3 merges into CL_ST<ST>_1_2     CL_ST<ST>_1_2_3
+Cluster_1 stays the same, with new samples     CL_ST<ST>_1
+Cluster with only new samples                  CL_ST<ST>_{max+1}
 
 Updated version 21/12/26
 Names the cluster in this format CL_ST(XX)_01
@@ -25,6 +25,8 @@ Names the cluster in this format CL_ST(XX)_01
 - New clusters are generated as f"{prefix}{next_n}" (e.g., CL_ST258_1).
 - Merges use prefix + "_".join(map(str, n_)) (e.g., CL_ST258_1_2).
 - If you pass a legacy old_clusters_list.tsv that still has names like Cluster_1, they are automatically normalized to CL_ST<ST>_1 (and if they already use CL_ST<ST>_1, they are preserved).
+
+Last update 22/12/26: adapted to get a dist_tab.tsv without header
 
 """
 
@@ -60,11 +62,13 @@ if clus_tab:
         for m in members:
             old_of[m] = name
 
-# Helper functions to parse cluster numbers for merging and sorting
+# Helper functions to parse cluster numbers without matching the ST prefix
 def nums(name):
-    return [int(x) for x in re.findall(r"\d+", name)]
+    m = re.match(r"^(?:CL_(?:ST)?\d+_|Cluster_)(.+)$", name.strip())
+    tail = m.group(1) if m else name
+    return [int(x) for x in re.findall(r"\d+", tail)]
 
-# Sort using the first number found
+# Sort using the first cluster number found
 def cnum(name):
     n = nums(name)
     return n[0] if n else 0
@@ -73,8 +77,8 @@ def cnum(name):
 ST = os.path.basename(dist_tab).split("_")[0]
 prefix = f"CL_{ST}_"
 
-# --- 3-column distance table ---
-df = pd.read_csv(dist_tab, sep="\t").iloc[:, :3]
+# --- 3-column distance table (no header) ---
+df = pd.read_csv(dist_tab, sep="\t", header=None).iloc[:, :3]
 df.columns = ["A", "B", "d"]
 ids = sorted(set(df.A) | set(df.B))
 if len(ids) < 2:
@@ -129,7 +133,7 @@ for i in order:
         continue
     claimed.update(pend)
     if len(pend) == 1:
-        # Normalize legacy Cluster_<n> names to CL_ST<ST>_<n> while keeping custom names
+        # Normalize legacy Cluster_<n> names to CL_<ST>_<n> while keeping custom names
         if re.fullmatch(r"Cluster_\d+(?:_\d+)*", pend[0]):
             n_ = nums(pend[0])
             names[i] = prefix + "_".join(map(str, n_))
@@ -137,7 +141,7 @@ for i in order:
             names[i] = pend[0]
     elif all(nums(c) for c in pend):
         n_ = sorted({x for c in pend for x in nums(c)})
-        names[i] = prefix + "_".join(map(str, n_))   # merge: CL_ST<ST>_1_2
+        names[i] = prefix + "_".join(map(str, n_))   # merge: CL_<ST>_1_2
     else:
         names[i] = "_".join(sorted(pend))             # non-standard names
 for i in range(len(real)):                            # remaining groups: new names
