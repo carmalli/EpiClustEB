@@ -24,7 +24,7 @@ Starting from cleaned reads and the sequence type (ST) of each isolate, it maps 
 ## Workflow
 
 ```
- cleaned reads + ST table (e.g: characterization table with the ST) 
+ cleaned reads (fastq.gz) + ST table (e.g: characterization table with the ST) 
           |
           v
    map_calling     Snippy: mapping, variant calling, coverage report (one run per sample)
@@ -183,7 +183,7 @@ You can add references for other STs (or other species) by following the same na
 
 Samples whose ST has no reference are reported and skipped.
 
-Save the table as `samples.tsv` (tabs, not spaces).
+This pipeline works with fastq.gz files
 
 ## Usage
 
