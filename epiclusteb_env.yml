@@ -24,6 +24,9 @@ dependencies:
   # 3.3.4 is the newest Gubbins that can be installed together with Snippy 4.6.0
   # (Gubbins >= 3.3.5 conflicts with it).
   - gubbins=3.3.4
+  # Gubbins 3.3.x imports pkg_resources, which was removed from setuptools >= 81
+  # ("ModuleNotFoundError: No module named 'pkg_resources'").
+  - "setuptools<81"
   - snp-sites          # optional: only if Snpsites.py is still used
 
   # --- distance ---
