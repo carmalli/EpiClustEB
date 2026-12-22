@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 import os
 import sys
 
@@ -98,7 +98,7 @@ def parse_args():
 	
 	# Module to obtain the transmission clusters from the distances
 	clusters_parser = subparsers.add_parser("clusters", help=("Groups the samples into transmission clusters from the distance table. It produces two outputs: $PREFIX.cluster_samples_list.tsv (one cluster per row, with the list of samples) and $PREFIX.cluster_samples_table.tsv (one sample per row, with the corresponding cluster in another column)."))
-	clusters_parser.add_argument("--dist_tab", dest="dist_tab", default=".snp_dist.tsv", help=("Distance table. It does not work with the matrix. E.g.: ST15_gubbins_SNPfilt.filtered_polymorphic_sites.snp_dist.tsv"))
+	clusters_parser.add_argument("--dist_tab", dest="dist_tab", required=True, help=("Distance table. It does not work with the matrix. E.g.: ST15_gubbins_SNPfilt.filtered_polymorphic_sites.snp_dist.tsv"))
 	clusters_parser.add_argument("--threshold", dest="threshold", default="25", help=("Max distance to group samples in the same transmission cluster. Default: 25"))
 	clusters_parser.add_argument("--linkage", dest="linkage", choices=["single", "complete"], default="single", help=("Clustering algorithm. complete: pairwise distance in all samples is below the threshold. Single: a sample is included in a cluster if the distance between another sample is below the threshold (enables chaining). Default=single"))
 	clusters_parser.add_argument("--old_list", dest="old_tab", default=None, help=("Table containing the old clusters enumeration from a previous analysis. Allows maintaining the cluster numbering. Eg.: STXX_gubbins_SNPfilt.filtered_polymorphic_sites.snp_dist.tsv "))
