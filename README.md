@@ -55,7 +55,7 @@ All the bioinformatics tools are installed automatically in a dedicated conda en
 ### 1. Download the repository
 
 ```bash
-git clone https://github.com/<USER>/EpiClustEB.git
+git clone https://github.com/carmalli/EpiClustEB.git
 cd EpiClustEB
 ```
 
