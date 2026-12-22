@@ -54,7 +54,7 @@ def parse_args():
 		"-t", "--threads", dest="threads", default="1")
 	map_parser.add_argument(
 		"-v", "--verbose", dest="verbose", action="store_true",
-		help="Print the commands that are run")
+		help="Print the commands that are run")SnpCoreAln_Updated.py
 		
 	## Coverage: optional because it is already run within snippy, but kept in case that step fails
 	cov_parser = subparsers.add_parser("coverage", help=("To obtain .coverage and .meancov files, necessary for snp_alignment."))
@@ -134,7 +134,7 @@ def RunSubcommand(args):
 	
 	# Run the SNP alignment (snippy-core, dustmasker filtering and Gubbins)
 	elif args.subcommand == "snp_alignment":
-		from PipeModules.SnpCoreAln_Updated import MultifastaAln
+		from PipeModules.SnpCoreAln import MultifastaAln
 		MultifastaAln(args)
 		
 	# Run snp-dists to obtain the SNP distances
