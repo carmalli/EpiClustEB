@@ -2,26 +2,34 @@ name: epiclusteb_env
 channels:
   - conda-forge
   - bioconda
-  - defaults
 dependencies:
   - python=3.10
   - pip
- 
+
   # --- map_calling / coverage ---
-  - snippy            # incluye snippy-core
-  - samtools
-  - bedtools
-  - qualimap
-  - openjdk=11        # requerido por Qualimap
- 
+  # Snippy 4.6.0 compares tool versions correctly (v1.24 > v1.7). Older builds (4.0.2)
+  # fail with "Need samtools --version >= 1.7 but you have 1.24".
+  # Snippy dependencies are pinned to a known-good combination:
+  - snippy=4.6.0       # includes snippy-core
+  - samtools=1.15
+  - bcftools=1.15
+  - freebayes=1.3.6
+  - snpeff=5.1
+  - bwa=0.7.17
+  - bedtools=2.31.1
+  - qualimap=2.3
+  - "openjdk>=11,<18"  # required by Qualimap and snpEff
+
   # --- snp_alignment ---
-  - gubbins
-  - snp-sites         # opcional: solo si Snpsites.py lo sigue usando
- 
+  # 3.3.4 is the newest Gubbins that can be installed together with Snippy 4.6.0
+  # (Gubbins >= 3.3.5 conflicts with it).
+  - gubbins=3.3.4
+  - snp-sites          # optional: only if Snpsites.py is still used
+
   # --- distance ---
   - snp-dists
- 
-  # --- Python para los modulos (Snippy, Coverage, SnpCoreAln, Snpdists, Clusters) ---
+
+  # --- Python for the modules (Snippy, Coverage, SnpCoreAln, Snpdists, Clusters) ---
   - pandas
   - numpy
   - scipy
