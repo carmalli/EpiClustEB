@@ -54,7 +54,7 @@ def parse_args():
 		"-t", "--threads", dest="threads", default="1")
 	map_parser.add_argument(
 		"-v", "--verbose", dest="verbose", action="store_true",
-		help="Print the commands that are run")SnpCoreAln_Updated.py
+		help="Print the commands that are run")
 		
 	## Coverage: optional because it is already run within snippy, but kept in case that step fails
 	cov_parser = subparsers.add_parser("coverage", help=("To obtain .coverage and .meancov files, necessary for snp_alignment."))
