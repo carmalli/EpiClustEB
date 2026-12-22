@@ -48,7 +48,7 @@ def RunSnpdists(args):
 
     # No ponemos -j porque hay un bug que hace que la matrix no salga bien
     cmd_mat = [snpdists, "-c", fasta_parsed]
-    cmd_tsv = [snpdists, "-m", "-t", fasta_parsed]
+    cmd_tsv = [snpdists, "-m", fasta_parsed]
 
     with open(out_matrix_csv, "w", encoding="utf-8", newline="\n") as out_csv, \
          open(logfile, "w", encoding="utf-8") as log_fh:
